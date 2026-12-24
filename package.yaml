@@ -1,0 +1,20 @@
+name: synaphe-ai
+version: 0.1.0.0
+license: MIT
+github: black-belt-badger/synaphe-ai
+synopsis: Agent workflows and model interfaces for Synaphe
+dependencies:
+  - base >= 4.20 && < 5
+ghc-options: -Wall -Werror
+library:
+  source-dirs: src
+tests:
+  synaphe-ai-spec:
+    main: Spec.hs
+    source-dirs: test
+    dependencies:
+      - synaphe-ai
+      - hspec
+      - QuickCheck
+    build-tools:
+      - hspec-discover:hspec-discover
