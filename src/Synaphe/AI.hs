@@ -1,0 +1,1 @@
+module Synaphe.AI () where
