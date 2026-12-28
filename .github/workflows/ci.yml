@@ -19,3 +19,18 @@ jobs:
       - run: stack --system-ghc test
       - run: verification/review.sh --system-ghc
       - run: git diff --exit-code -- synaphe-ai.cabal stack.yaml.lock
+  ollama:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: ollama
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - uses: haskell-actions/setup@0f8e8c99d88aeb3fbfd523f1ef2c6f762d10d64d
+        with:
+          ghc-version: '9.10.3'
+          stack-version: '3.11.1'
+          enable-stack: true
+          cabal-update: false
+      - run: stack --system-ghc run ollama-review -- --fixtures
+      - run: git diff --exit-code -- synaphe-ai-ollama.cabal stack.yaml.lock

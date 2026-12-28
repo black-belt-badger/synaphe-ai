@@ -1,3 +1,3 @@
 # Future requirements
 
-Exercise the bounded workflow through the [local Ollama adapter](https://github.com/black-belt-badger/synaphe-ai/issues/4) using the same application rules and invocation budget.
+Exercise the bounded model and tool workflow in the [cross-package review demo](https://github.com/black-belt-badger/synaphe-demo/issues/3). The [local Ollama run](../../../ollama/README.md) records the first provider qualification.

@@ -9,3 +9,5 @@ Run `verification/review.sh` to build the independent Haskell app and exercise i
 5. Call `replay rules trace` to check the engine history in memory. Replay uses the original context and recorded observations. Version your definition when registry or validation semantics change.
 
 The [complete caller](../../examples/review/Main.hs) includes direct completion, correlated lookup, unsupported citations, stale revisions, refusal, provider failure and exhaustion. It checks actual invocation counts. Model context and replay data can contain application inputs and tool results. The application decides what to retain.
+
+For a local inference server, use the [Ollama adapter and review example](../../ollama/README.md). It exercises the same application rules and three-invocation budget with native tool messages.

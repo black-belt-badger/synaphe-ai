@@ -1,0 +1,20 @@
+name: synaphe-ai-ollama
+version: 0.1.0.0
+license: MIT
+synopsis: Local Ollama adapter for bounded Synaphe workflows
+dependencies:
+  - base >= 4.20 && < 5
+  - synaphe-ai == 0.1.0.0
+  - ollama-api == 0.1.3.0
+  - ollama-client == 0.1.0.0
+  - aeson
+  - bytestring
+  - text
+ghc-options: -Wall -Werror
+library:
+  source-dirs: src
+executables:
+  ollama-review:
+    source-dirs: app
+    main: Main.hs
+    dependencies: [synaphe-ai-ollama, synaphe-ai-review]
