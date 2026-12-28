@@ -9,3 +9,7 @@ Issue #3 introduces a shared invocation budget for model and tool requests. The 
 ## Local Ollama qualification
 
 Issue #4 verified the first native Ollama adapter using the existing Haskell client. The synthetic review completed with one read-only tool and two model calls. The [adapter guide](../ollama/README.md) records the model digest, versions and command.
+
+## Interruptions inside model calls
+
+[Issue #9](https://github.com/black-belt-badger/synaphe-ai/issues/9) compared three model positions across seven interruption boundaries. An unsent intent and a lost opaque answer left identical client records. A matching provider receipt recovered six more schedules without repeating any invocation. Keep the public loop lightweight while real adapter guarantees remain unknown. [Evidence and limits](../research/interrupted/README.md)
