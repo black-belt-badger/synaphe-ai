@@ -67,3 +67,5 @@ The current sibling [Haskell Responses client](https://github.com/black-belt-bad
 - Run `stack --system-ghc test` from the repository root for offline coverage. CI never needs provider credentials or a model server.
 - Run `python3 -B -u research/receipts/probe-ollama.py` separately to repeat the local measurement. It checks the version and model digest before sending requests. It uses no cloud endpoint or model download.
 - A live OpenAI qualification would need a project that permits storage and a bounded inference budget. For each endpoint capture the early ID, disconnect, retrieve by ID from a new process and compare the final output to the intended request. Record model, settings, counts and elapsed time. Keep this separate from CI.
+
+[Issue #13's live qualification](../qualification/README.md) follows the saved creation IDs across a process restart.
