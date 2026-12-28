@@ -1,4 +1,4 @@
-module InterruptedSpec (spec) where
+module InterruptedSpec (spec, run, runWith, check) where
 
 import Control.Monad (forM_, replicateM_, when)
 import Data.List (isPrefixOf)
@@ -28,9 +28,12 @@ steps _ = [Lookup, Lookup, Model]
 -- Observe only the child exit and its printed result. No cut or observer
 -- information is supplied to a subsequent recovery invocation.
 run :: FilePath -> Job -> Cut -> Maybe Outcome -> Expectation
-run dir task cut outcome = do
+run = runWith []
+
+runWith :: [String] -> FilePath -> Job -> Cut -> Maybe Outcome -> Expectation
+runWith flags dir task cut outcome = do
   executable <- getExecutablePath
-  actual <- readProcessWithExitCode executable ["--caller", dir, show task, show cut] ""
+  actual <- readProcessWithExitCode executable (["--caller", dir, show task, show cut] ++ flags) ""
   let wanted = case outcome of
         Nothing -> (ExitFailure 42, "", "")
         Just value -> (ExitSuccess, show value ++ "\n", "")

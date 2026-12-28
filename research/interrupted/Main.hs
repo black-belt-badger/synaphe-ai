@@ -1,6 +1,7 @@
 module Main (main) where
 
-import InterruptedSpec (spec)
+import qualified InterruptedSpec
+import qualified ReceiptSpec
 import Journal (resume)
 import System.Environment (getArgs)
 import Test.Hspec (hspec)
@@ -14,4 +15,7 @@ main = do
     ["--caller", dir, task, schedule]
       | Just job <- readMaybe task, Just cut <- readMaybe schedule ->
           resume dir job cut >>= print
-    _ -> hspec spec
+    ["--caller", dir, task, schedule, api]
+      | Just job <- readMaybe task, Just cut <- readMaybe schedule, Just endpoint <- readMaybe api ->
+          ReceiptSpec.captureRun dir job cut endpoint >>= print
+    _ -> hspec (InterruptedSpec.spec >> ReceiptSpec.spec)

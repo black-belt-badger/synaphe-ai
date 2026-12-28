@@ -5,3 +5,5 @@ Synaphe AI provides a bounded in-memory model and tool workflow against the publ
 The optional local Ollama package maps native chat turns onto this loop through the existing Haskell client. The [adapter guide](../ollama/README.md) includes offline and live verification.
 
 The [interrupted-call tests](../research/interrupted/README.md) compare a scripted provider with and without recoverable final answers. The SQLite journal and receipt lookup exist only in the research suite.
+
+The [provider research](../research/receipts/README.md) includes a loopback Ollama probe and offline OpenAI receipt checks. The public library and Ollama adapter do not recover lost model answers by ID.
