@@ -29,4 +29,12 @@ For offline checks run `python3 -B -m unittest discover -s research/qualificatio
 
 ## Live observation
 
-On 28 December 2026 three generation requests using `gpt-4.1-mini-2025-04-14` returned a creation event. Each caller committed its ID and disconnected. Independent GETs returned HTTP 200 for all three and initially reported `in_progress`. A successful lookup of the status alone cannot validate a tool call or a draft. The monitoring for terminal results is recorded on issue #13.
+On 28 December 2026 three generation requests used `gpt-4.1-mini-2025-04-14` with 256 maximum output tokens each. Each caller committed its creation ID and immediately disconnected. Fresh-process GETs for all three returned HTTP 200. A separate input-items GET for each ID returned the exact original user prompt.
+
+| Interrupted model turn | Last observation at or beyond ten minutes |
+| --- | --- |
+| Agent source lookup | In progress at 725 seconds, awaiting tool arguments |
+| Agent cited answer | In progress at 642 seconds, awaiting output text |
+| Filing analysis | In progress at 640 seconds, awaiting revision, delta and citations |
+
+Retrieval and request association passed. Successful terminal recovery remains unqualified for this model and interruption point. Reopening the event streams also yielded no terminal event during this interval. All three original attempts retain their budget charge. The offline validations passed for all three local scenario inputs. The Haskell replay with live output requires terminal evidence. A subsequent observation can reuse the saved IDs without generating again.

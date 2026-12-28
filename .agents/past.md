@@ -17,3 +17,7 @@ Issue #4 verified the first native Ollama adapter using the existing Haskell cli
 ## Retrieving a model answer
 
 [Issue #11](https://github.com/black-belt-badger/synaphe-ai/issues/11) found that Ollama 0.40.17 issued compatibility IDs but both immediate result lookups returned 404. OpenAI documents retrieval for stored results. Offline checks showed that the original ID, the matching request and a supported terminal answer can continue both callers without repeating attempts. Keep this policy experimental until a real OpenAI project has been qualified. [Sources and controls](../research/receipts/README.md)
+
+## Live OpenAI background retrieval
+
+[Issue #13](../research/qualification/README.md) recovered the original inputs and status for all three interrupted requests. Each remained in progress beyond ten minutes. Keep recovery by ID conditional on a validated terminal result.
