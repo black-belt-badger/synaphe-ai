@@ -7,3 +7,5 @@ The optional local Ollama package maps native chat turns onto this loop through 
 The [interrupted-call tests](../research/interrupted/README.md) compare a scripted provider with and without recoverable final answers. The SQLite journal and receipt lookup exist only in the research suite.
 
 The [provider research](../research/receipts/README.md) includes a loopback Ollama probe and offline OpenAI receipt checks. The public library and Ollama adapter do not recover lost model answers by ID.
+
+[Issue #13](../research/qualification/README.md) exercises stored OpenAI background Responses across process restarts with a separate research probe.
