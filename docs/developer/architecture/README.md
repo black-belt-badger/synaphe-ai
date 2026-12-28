@@ -22,3 +22,22 @@ Agent memory supplies context across turns. The workflow engine owns execution c
 See the [engine architecture](https://github.com/black-belt-badger/synaphe/blob/main/docs/developer/architecture/README.md) for the dependency diagrams. The Stack project pins the promoted engine source revision.
 
 The [R2 recovery experiment](../../../research/recovery/README.md) compares disposable calls, application-managed steps and resumable replay using identical failure schedules.
+
+## Per-call recovery experiment
+
+The [interrupted-call suite](../../../research/interrupted/README.md) puts a durable journal around the caller's model and tool operations. The public AI loop stays in memory. The application supplies evidence and validation. Only the scripted adapter knows whether a terminal answer can be retrieved after interruption.
+
+```mermaid
+flowchart TD
+    Start[Reconstruct the exact request] --> Match{Journal entry}
+    Match -->|Changed binding| Conflict[Stop with conflict]
+    Match -->|Saved answer| Validate[Apply caller rules]
+    Match -->|Pending| Receipt{Matching final receipt}
+    Receipt -->|Absent or inconclusive| Hold[Keep charge and hold]
+    Receipt -->|Present| Save[Record observation]
+    Match -->|New and out of budget| Stop[Stop before dispatch]
+    Match -->|New and within budget| Intent[Commit intent and charge]
+    Intent --> Call[Invoke once]
+    Call -->|Terminal answer| Save
+    Save --> Validate
+```

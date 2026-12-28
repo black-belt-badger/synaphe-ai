@@ -11,3 +11,7 @@ Run `verification/review.sh` to build the independent Haskell app and exercise i
 The [complete caller](../../examples/review/Main.hs) includes direct completion, correlated lookup, unsupported citations, stale revisions, refusal, provider failure and exhaustion. It checks actual invocation counts. Model context and replay data can contain application inputs and tool results. The application decides what to retain.
 
 For a local inference server, use the [Ollama adapter and review example](../../ollama/README.md). It exercises the same application rules and three-invocation budget with native tool messages.
+
+## Interrupted calls
+
+An in-memory trace can replay recorded turns. After a process exits, an answer missing from the host's records may already have incurred work. The [offline research suite](../../research/interrupted/README.md) demonstrates why a strict caller retains the charge and waits for evidence. Its recovery journal is a test fixture.

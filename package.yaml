@@ -27,3 +27,13 @@ tests:
       - QuickCheck
     build-tools:
       - hspec-discover:hspec-discover
+  interrupted-call:
+    main: Main.hs
+    source-dirs: research/interrupted
+    dependencies:
+      - synaphe-ai
+      - filepath
+      - hspec
+      - process
+      - sqlite-simple
+      - temporary
