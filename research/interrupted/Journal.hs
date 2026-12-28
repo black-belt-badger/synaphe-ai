@@ -1,6 +1,6 @@
 {-# LANGUAGE OverloadedStrings #-}
 module Journal
-  ( Job(..), Cut(..), Outcome(..), initialize, resume, entries, Entry ) where
+  ( Job(..), Cut(..), Outcome(..), initialize, resume, resumeWith, observeStream, entries, Entry ) where
 
 import Control.Exception (Exception, bracket, catch, throwIO)
 import Control.Monad (when)
@@ -8,7 +8,7 @@ import Data.IORef (modifyIORef', newIORef, readIORef)
 import qualified Database.SQLite.Simple as Q
 import Provider (Boundary(..), Mode)
 import qualified Provider
-import Scenarios (Scenario, runScenario)
+import Scenarios (Kind(..), Scenario, runScenario)
 import System.Exit (ExitCode(..), exitWith)
 import System.FilePath ((</>))
 
@@ -53,7 +53,16 @@ reserve db budget step request = Q.withImmediateTransaction db $ do
     _ -> fail "multiple entries for one position"
 
 resume :: FilePath -> Job -> Cut -> IO Outcome
-resume dir job@(Job mode scenario budget _) schedule = withClient dir $ \db -> do
+resume dir job@(Job mode _ _ _) = resumeWith (Provider.lookupFinal dir mode) dir job
+
+-- A provider-specific lookup may supply evidence for a pending model call.
+resumeWith :: (Int -> String -> IO (Maybe String)) -> FilePath -> Job -> Cut -> IO Outcome
+resumeWith = observeStream (\_ _ -> pure ())
+
+-- The optional hook represents the first model event on the original connection.
+observeStream :: (Int -> String -> IO ()) -> (Int -> String -> IO (Maybe String))
+              -> FilePath -> Job -> Cut -> IO Outcome
+observeStream opened findAnswer dir job@(Job mode scenario budget _) schedule = withClient dir $ \db -> do
   let invoke step kind input scripted = do
         let request = show (job, step, kind, input)
             cut point = when (schedule == Cut step point) (exitWith (ExitFailure 42))
@@ -68,15 +77,20 @@ resume dir job@(Job mode scenario budget _) schedule = withClient dir $ \db -> d
         decision <- reserve db budget step request
         case decision of
           Saved body -> pure body
+          Pending | kind == Lookup -> throwIO (Stop Held)
           Pending -> do
-            found <- Provider.lookupFinal dir mode step request
+            found <- findAnswer step request
             maybe (throwIO (Stop Held)) save found
           Fresh -> do
             cut AfterIntent
             -- Chunks are volatile. Only a terminal return or matching
             -- receipt can promote the assembled body to an observation.
             buffer <- newIORef ""
-            Provider.send dir mode step kind request scripted (\part -> modifyIORef' buffer (++ part)) cut
+            let emit part = do
+                  previous <- readIORef buffer
+                  when (kind == Model && null previous) (opened step request)
+                  modifyIORef' buffer (++ part)
+            Provider.send dir mode step kind request scripted emit cut
             cut AnswerReturned
             readIORef buffer >>= save
   catch (maybe Rejected Finished <$> runScenario scenario invoke) (\(Stop outcome) -> pure outcome)

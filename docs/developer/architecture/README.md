@@ -41,3 +41,18 @@ flowchart TD
     Call -->|Terminal answer| Save
     Save --> Validate
 ```
+
+## Provider evidence
+
+[The provider comparison](../../../research/receipts/README.md) specializes the pending model call above. The host retains the exact request, budget charge and provider association. The adapter checks the origin, project, returned ID, terminal state and expected output type. The application validates a claim or lookup against the original evidence. A model receipt cannot settle a tool invocation or authorize a publication.
+
+```mermaid
+flowchart TD
+    Pending[Pending model call] --> Locate{Saved result ID and supported lookup}
+    Locate -->|No| Held[Retain charge and seek evidence]
+    Locate -->|Yes| Get[Retrieve in original project]
+    Get --> Bound{One final result for this intent}
+    Bound -->|Missing or ambiguous| Held
+    Bound -->|Confirmed non-success| Stop[Record provider outcome]
+    Bound -->|Success| Check[Check output type and application evidence]
+```

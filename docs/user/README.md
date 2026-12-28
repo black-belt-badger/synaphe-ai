@@ -15,3 +15,5 @@ For a local inference server, use the [Ollama adapter and review example](../../
 ## Interrupted calls
 
 An in-memory trace can replay recorded turns. After a process exits, an answer missing from the host's records may already have incurred work. The [offline research suite](../../research/interrupted/README.md) demonstrates why a strict caller retains the charge and waits for evidence. Its recovery journal is a test fixture.
+
+A provider ID is useful only when the service can return the original result. See the [provider comparison](../../research/receipts/README.md) for the limits of Ollama and the storage requirements for OpenAI.

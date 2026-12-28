@@ -29,9 +29,11 @@ tests:
       - hspec-discover:hspec-discover
   interrupted-call:
     main: Main.hs
-    source-dirs: research/interrupted
+    source-dirs: [research/interrupted, research/receipts]
     dependencies:
       - synaphe-ai
+      - aeson
+      - text
       - filepath
       - hspec
       - process
