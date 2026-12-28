@@ -3,7 +3,18 @@
 # For more information, please see the documentation at:
 #   https://docs.haskellstack.org/en/stable/topics/lock_files
 
-packages: []
+packages:
+- completed:
+    commit: bd9b4c8d0d788eae91d0a974f216bed00d169d89
+    git: https://github.com/black-belt-badger/synaphe.git
+    name: synaphe
+    pantry-tree:
+      sha256: 49d8ef2e65aa123944a2a6f280f5ab5a75eb6f9c24d4e35b24fbc891c9e55d19
+      size: 33055
+    version: 0.8.18.0
+  original:
+    commit: bd9b4c8d0d788eae91d0a974f216bed00d169d89
+    git: https://github.com/black-belt-badger/synaphe.git
 snapshots:
 - completed:
     sha256: 41f9239dc333bda1509499cc8449dd196a10b2c78cb0a0ceed63a0eedb2bea2c

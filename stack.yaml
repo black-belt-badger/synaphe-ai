@@ -3,3 +3,9 @@ compiler: ghc-9.10.3
 require-stack-version: "== 3.11.1"
 packages:
   - .
+extra-deps:
+  - git: https://github.com/black-belt-badger/synaphe.git
+    commit: bd9b4c8d0d788eae91d0a974f216bed00d169d89
+flags:
+  synaphe-ai:
+    strict: true
