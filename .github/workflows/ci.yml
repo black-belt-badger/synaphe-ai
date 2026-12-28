@@ -17,5 +17,5 @@ jobs:
           enable-stack: true
           cabal-update: false
       - run: stack --system-ghc test
-      - run: verification/review.sh
+      - run: verification/review.sh --system-ghc
       - run: git diff --exit-code -- synaphe-ai.cabal stack.yaml.lock
