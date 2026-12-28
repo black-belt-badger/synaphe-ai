@@ -20,3 +20,5 @@ Agent memory supplies context across turns. The workflow engine owns execution c
 | [synaphe-demo](https://github.com/black-belt-badger/synaphe-demo) | Executables, application policy, business records and integration examples |
 
 See the [engine architecture](https://github.com/black-belt-badger/synaphe/blob/main/docs/developer/architecture/README.md) for the dependency diagrams. The Stack project pins the promoted engine source revision.
+
+The [R2 recovery experiment](../../../research/recovery/README.md) compares disposable calls, application-managed steps and resumable replay using identical failure schedules.
