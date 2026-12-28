@@ -5,9 +5,18 @@ github: black-belt-badger/synaphe-ai
 synopsis: Agent workflows and model interfaces for Synaphe
 dependencies:
   - base >= 4.20 && < 5
-ghc-options: -Wall -Werror
+flags:
+  strict:
+    description: Treat compiler warnings as errors during development
+    manual: true
+    default: false
+ghc-options: -Wall
+when:
+  - condition: flag(strict)
+    ghc-options: -Werror
 library:
   source-dirs: src
+  dependencies: [synaphe == 0.8.18.0]
 tests:
   synaphe-ai-spec:
     main: Spec.hs

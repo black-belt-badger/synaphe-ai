@@ -1,9 +1,5 @@
 # Synaphe AI
 
-This library will express model and tool interactions as workflows. The scaffold exports no agent operations yet.
+Run a bounded model and tool workflow in memory against the v0.8.18 Synaphe engine. The Haskell application supplies model context, explicitly registered tools and a validator for its proposal type.
 
-```sh
-stack test
-```
-
-See the [local architecture](docs/developer/architecture/README.md), the [Synaphe repository map](https://github.com/black-belt-badger/synaphe/blob/main/docs/developer/architecture/README.md) and [contributing guide](CONTRIBUTING.md). The scaffold builds independently with Stack 3.11.1, GHC 9.10.3 and LTS 24.67.
+Run `stack test` for the library tests and `verification/review.sh` to build the [scripted review app](examples/review/Main.hs) against the root source distribution. Once dependencies are installed both run offline. See the [user guide](docs/user/README.md) for the call sequence and budget rules.
