@@ -1,0 +1,49 @@
+cabal-version: 1.12
+
+-- This file has been generated from package.yaml by hpack version 0.39.6.
+--
+-- see: https://github.com/sol/hpack
+
+name:           synaphe-ai-ollama
+version:        0.1.0.0
+synopsis:       Local Ollama adapter for bounded Synaphe workflows
+license:        MIT
+build-type:     Simple
+
+library
+  exposed-modules:
+      Synaphe.AI.Ollama
+  other-modules:
+      Paths_synaphe_ai_ollama
+  hs-source-dirs:
+      src
+  ghc-options: -Wall -Werror
+  build-depends:
+      aeson
+    , base >=4.20 && <5
+    , bytestring
+    , ollama-api ==0.1.3.0
+    , ollama-client ==0.1.0.0
+    , synaphe-ai ==0.1.0.0
+    , text
+  default-language: Haskell2010
+
+executable ollama-review
+  main-is: Main.hs
+  other-modules:
+      Fixtures
+      Paths_synaphe_ai_ollama
+  hs-source-dirs:
+      app
+  ghc-options: -Wall -Werror
+  build-depends:
+      aeson
+    , base >=4.20 && <5
+    , bytestring
+    , ollama-api ==0.1.3.0
+    , ollama-client ==0.1.0.0
+    , synaphe-ai ==0.1.0.0
+    , synaphe-ai-ollama
+    , synaphe-ai-review
+    , text
+  default-language: Haskell2010

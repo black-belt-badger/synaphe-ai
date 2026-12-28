@@ -6,7 +6,7 @@ The public loop runs as a versioned Synaphe workflow in memory. Each transition 
 
 An agent is a workflow whose model can propose the next action. The agent layer prepares messages and tool descriptions, interprets replies and decides when to stop. The application registers tools and decides which effects are allowed. The engine schedules steps and controls suspension.
 
-The first planned adapter uses [ollama-client](https://github.com/black-belt-badger/ollama-client). Preserve provider-specific events and options where a shared interface would lose information. The scripted loop uses the deterministic engine session.
+The optional [native chat adapter](../../../ollama) uses [ollama-client](https://github.com/black-belt-badger/ollama-client). Preserve provider-specific events and options where a shared interface would lose information. The scripted loop uses the deterministic engine session.
 
 Agent memory supplies context across turns. The workflow engine owns execution checkpoints, and the application owns approved business records. These lifetimes can differ.
 

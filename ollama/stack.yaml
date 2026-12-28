@@ -1,0 +1,31 @@
+snapshot: lts-24.67
+compiler: ghc-9.10.3
+require-stack-version: "== 3.11.1"
+packages:
+  - .
+  - ..
+  - ../examples/review
+extra-deps:
+  # X.509 fixes for HSEC-2026-0008, HSEC-2026-0016 and HSEC-2026-0019.
+  - crypton-2.3.0
+  - crypton-asn1-encoding-0.10.0
+  - crypton-asn1-parse-0.10.0
+  - crypton-asn1-types-0.4.1
+  - crypton-x509-1.11.1
+  - crypton-x509-store-1.10.2
+  - crypton-x509-system-1.10.2
+  - crypton-x509-validation-1.11.0
+  - time-hourglass-0.3.0
+  - hpke-0.4.0
+  - ram-0.22.1
+  - tls-2.6.5
+  - unordered-containers-0.2.21.1
+  - git: https://github.com/black-belt-badger/ollama-client.git
+    commit: 5ae4cdf13c9db6b8bcf633b700b58c2f6c2d4728
+  - git: https://github.com/black-belt-badger/ollama-api.git
+    commit: fb718dbacd25f9a1ae3507c7bc15da5aafd61962
+  - git: https://github.com/black-belt-badger/synaphe.git
+    commit: bd9b4c8d0d788eae91d0a974f216bed00d169d89
+flags:
+  synaphe-ai:
+    strict: true
